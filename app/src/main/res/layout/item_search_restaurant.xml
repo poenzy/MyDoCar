@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="8dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="?attr/selectableItemBackground">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_distance"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:contentPadding="4dp"
+        android:layout_marginStart="16dp"
+        android:backgroundTint="@color/neutral_bg_light"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_location_pin_docar_green"
+                android:tint="@color/neutral_text_dark"
+                android:contentDescription="Location Pin"/>
+
+            <TextView
+                android:id="@+id/tv_distance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="10sp"
+                android:textColor="@color/neutral_text_dark"
+                tools:text="0.5 Km"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <TextView
+        android:id="@+id/tv_restaurant_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/neutral_text_dark"
+        app:layout_constraintTop_toTopOf="@id/card_distance"
+        app:layout_constraintStart_toEndOf="@id/card_distance"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Ayam Geprek Sai Amin Yapper"/>
+
+    <TextView
+        android:id="@+id/tv_restaurant_address"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:textSize="12sp"
+        android:textColor="@color/neutral_subtitle"
+        android:maxLines="2"
+        app:layout_constraintTop_toBottomOf="@id/tv_restaurant_name"
+        app:layout_constraintStart_toEndOf="@id/card_distance"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="Jl. Jambu, RT.43/RW82, Ngadirojo, Kec. Pandean"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
