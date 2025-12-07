@@ -1,0 +1,72 @@
+package com.uas.docar.ui.order.ride
+
+import android.animation.ObjectAnimator
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.animation.LinearInterpolator
+import androidx.appcompat.app.AppCompatActivity
+import com.uas.docar.databinding.ActivityDriverStatusFoodBinding // Binding khusus Food
+import com.uas.docar.ui.order.ride.OrderFinishedActivity
+
+class DriverStatusFoodActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDriverStatusFoodBinding
+
+    private val TRIP_SIMULATION_TIME: Long = 5000
+    private val handler = Handler(Looper.getMainLooper())
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityDriverStatusFoodBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        supportActionBar?.hide()
+
+        val originalIntent = intent
+
+        startProgressAnimation()
+
+        handler.postDelayed({
+            // Meneruskan Intent Asal ke Activity berikutnya
+            navigateToTripFinished(originalIntent)
+        }, TRIP_SIMULATION_TIME)
+    }
+
+    private fun startProgressAnimation() {
+        // Kontrol ProgressBar
+        val animator = ObjectAnimator.ofInt(
+            binding.driverProgress,
+            "progress",
+            0,
+            100
+        )
+        animator.duration = TRIP_SIMULATION_TIME
+        animator.interpolator = LinearInterpolator()
+        animator.start()
+    }
+
+    private fun navigateToTripFinished(originalIntent: Intent) {
+        val finishedIntent = Intent(this, OrderFinishedActivity::class.java)
+
+        // Copy semua extra asal (termasuk data biaya)
+        if (originalIntent.extras != null) {
+            finishedIntent.putExtras(originalIntent.extras!!)
+        }
+
+        // PASTIKAN TYPE ADALAH FOOD
+        finishedIntent.putExtra(
+            OrderFinishedActivity.ORDER_TYPE_KEY,
+            OrderFinishedActivity.TYPE_FOOD // <-- Kirim tipe FOOD
+        )
+
+        startActivity(finishedIntent)
+        finish()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        handler.removeCallbacksAndMessages(null)
+    }
+}

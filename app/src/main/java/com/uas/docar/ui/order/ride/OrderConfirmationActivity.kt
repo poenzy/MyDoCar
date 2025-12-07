@@ -4,74 +4,50 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.uas.docar.databinding.ActivityOrderConfirmationBinding
-import com.google.android.gms.maps.GoogleMap
-import com.google.android.gms.maps.OnMapReadyCallback
-import com.google.android.gms.maps.SupportMapFragment
-import com.google.android.gms.maps.model.LatLng
-import com.google.android.gms.maps.model.MarkerOptions
-import com.google.android.gms.maps.CameraUpdateFactory
-import android.widget.Toast
+import com.uas.docar.utils.Formatter
 
-class OrderConfirmationActivity : AppCompatActivity(), OnMapReadyCallback { // WAJIB IMPLEMENTASI
+class OrderConfirmationActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityOrderConfirmationBinding
-    private lateinit var googleMap: GoogleMap
 
-    // Data Dummy Statis Harga
-    private val HARGA_MOTOR = 7500
-    private val HARGA_MOBIL = 60500
+    private val hargaMotor = 7500
+    private val hargaMobil = 60500
+    private var currentPrice = hargaMotor // Simpan harga yang sedang dipilih
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityOrderConfirmationBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // 1. Setup Map Fragment
-        val mapFragment = supportFragmentManager
-            .findFragmentById(R.id.map_container) as SupportMapFragment // ID dari layout XML
-        mapFragment.getMapAsync(this) // Panggil onMapReady setelah peta siap
+        // 1. Tampilkan Harga Awal (Default Motor)
+        updatePriceDisplay(hargaMotor)
 
-        // 2. Tampilkan Harga Awal (Default Motor)
-        updatePriceDisplay(HARGA_MOTOR)
-
-        // 3. Listener untuk RadioGroup Kendaraan
+        // 2. Listener untuk RadioGroup Kendaraan
         binding.rgKendaraan.setOnCheckedChangeListener { _, checkedId ->
             when (checkedId) {
-                binding.rbMotor.id -> updatePriceDisplay(HARGA_MOTOR)
-                binding.rbMobil.id -> updatePriceDisplay(HARGA_MOBIL)
+                binding.rbMotor.id -> { currentPrice = hargaMotor; updatePriceDisplay(hargaMotor) }
+                binding.rbMobil.id -> { currentPrice = hargaMobil; updatePriceDisplay(hargaMobil) }
             }
         }
 
-        // 4. Listener Tombol Mencari Driver
+        // 3. Listener Tombol Mencari Driver
         binding.btnCariDriver.setOnClickListener {
-            // Simulasi pindah ke layar status driver
-            val intent = Intent(this, DriverStatusActivity::class.java)
+            val intent = Intent(this, DriverStatusRideActivity::class.java).apply {
+                // Meneruskan data harga ride yang sudah diupdate
+                putExtra(OrderFinishedActivity.ORDER_TYPE_KEY, OrderFinishedActivity.TYPE_RIDE)
+                putExtra("EXTRA_TOTAL", currentPrice)
+                // Tambahkan data ride lainnya
+                putExtra("EXTRA_DISTANCE", 500)
+                putExtra("EXTRA_TIME", 7)
+            }
             startActivity(intent)
+            finish()
         }
     }
 
-    /**
-     * Dipanggil ketika GoogleMap siap digunakan.
-     */
-    override fun onMapReady(gMap: GoogleMap) {
-        googleMap = gMap
-        Toast.makeText(this, "Peta sudah dimuat!", Toast.LENGTH_SHORT).show()
-
-        // SIMULASI: Tambahkan marker rute dummy
-        val origin = LatLng(-7.6329, 111.5265) // Contoh Lokasi Asal (Madiun)
-        val destination = LatLng(-7.6450, 111.5300) // Contoh Lokasi Tujuan
-
-        // Tambahkan marker
-        googleMap.addMarker(MarkerOptions().position(origin).title("Lokasi Asal"))
-        googleMap.addMarker(MarkerOptions().position(destination).title("Lokasi Tujuan"))
-
-        // Gerakkan kamera ke lokasi asal
-        googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(origin, 14f))
-    }
-
+    // FUNGSI INI ADALAH SOLUSI UNTUK ERROR UNRESOLVED REFERENCE
     private fun updatePriceDisplay(price: Int) {
-        val formattedPrice = String.format("Rp. %,d,-", price)
-        binding.tvBasePrice.text = formattedPrice
-        // Asumsi tvBasePrice digunakan untuk menampilkan harga di layout ini
+        val formattedPrice = Formatter.toRupiah(price)
+        binding.tvBasePrice.text = formattedPrice + ",-"
     }
 }

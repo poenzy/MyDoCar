@@ -41,10 +41,13 @@
             android:name=".ui.order.ride.OrderConfirmationActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.order.ride.DriverStatusActivity"
+            android:name=".ui.order.ride.DriverStatusRideActivity"
             android:exported="false" />
         <activity
             android:name=".ui.order.ride.SearchInputActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.order.ride.OrderFinishedActivity"
             android:exported="false" />
 
         <meta-data

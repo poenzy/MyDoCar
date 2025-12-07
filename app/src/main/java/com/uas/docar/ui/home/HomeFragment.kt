@@ -7,17 +7,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
+// IMPORTS WAJIB
 import com.uas.docar.data.model.Product // Model data untuk produk
-import com.uas.docar.databinding.FragmentHomeBinding // View Binding
+import com.uas.docar.databinding.FragmentHomeBinding // View Binding untuk Fragment
 import com.uas.docar.ui.adapter.ProductAdapter // Adapter untuk rekomendasi
-import com.uas.docar.ui.order.food.DetailPesananActivity // Target setelah klik item rekomendasi
-import com.uas.docar.ui.order.ride.OrderConfirmationActivity // Target untuk tombol 'Antar Jemput'
-import com.uas.docar.ui.order.food.SearchFoodActivity // Pastikan ini ada
-import com.uas.docar.ui.order.ride.SearchInputActivity
+import com.uas.docar.ui.order.food.DetailPesananActivity // Target klik item
+import com.uas.docar.ui.order.food.SearchFoodActivity // Target tombol 'Makanan'
+import com.uas.docar.ui.order.ride.SearchInputActivity // Target tombol 'Antar Jemput'
 
 class HomeFragment : Fragment() {
 
-    // Inisialisasi View Binding
+    // Deklarasi View Binding
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
 
@@ -25,6 +25,7 @@ class HomeFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        // Inisialisasi binding
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -40,12 +41,13 @@ class HomeFragment : Fragment() {
     }
 
     private fun setupRecommendedRecyclerView() {
-        // Data Dummy Sementara untuk Rekomendasi Produk Makanan
+        // DATA DUMMY YANG SUDAH DIKOREKSI (6 ARGUMEN SESUAI MODEL)
         val productList = listOf(
-            Product(1, "Bakso Bakar Goreng", "Rp 15.000", 4.7f),
-            Product(2, "Mie Ayam Uenak", "Rp 20.000", 4.8f),
-            Product(3, "Kari Seafood", "Rp 35.000", 4.5f),
-            Product(4, "Nasi Goreng Cihuy", "Rp 18.000", 4.9f)
+            // Product(id, name, price: Int, imageUrl, description, isAvailable: Boolean)
+            Product(1, "Bakso Bakar Goreng", 15000, "", "Bakso pedas mantap", true),
+            Product(2, "Mie Ayam Uenak", 20000, "", "Mie ayam enak dan porsi besar", true),
+            Product(3, "Kari Seafood", 35000, "", "Kari dengan aneka seafood segar", true),
+            Product(4, "Nasi Goreng Cihuy", 18000, "", "Nasi goreng spesial pedas", true)
         )
 
         // Adapter menerima data dan lambda function untuk klik item
@@ -55,7 +57,7 @@ class HomeFragment : Fragment() {
         }
 
         // Setup RecyclerView (Horizontal)
-        binding.rvRecomended.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        binding.rvRecomended.layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)
         binding.rvRecomended.adapter = adapter
     }
 
@@ -66,23 +68,20 @@ class HomeFragment : Fragment() {
         startActivity(intent)
     }
 
-    // Di dalam HomeFragment.kt, perbarui fungsi setupServiceButtons()
-
     private fun setupServiceButtons() {
-        // 1. Tombol Antar Jemput (Ride)
+        // 1. Tombol Antar Jemput (Ride) - Navigasi ke input lokasi
         binding.btnRide.setOnClickListener {
-            // Ganti OrderConfirmationActivity ke SearchInputActivity
             val intent = Intent(requireContext(), SearchInputActivity::class.java)
             startActivity(intent)
         }
 
-        // 2. Tombol Makanan (Food) - Tetap ke SearchFoodActivity
+        // 2. Tombol Makanan (Food) - Navigasi ke daftar restoran/menu
         binding.btnFood.setOnClickListener {
             val intent = Intent(requireContext(), SearchFoodActivity::class.java)
             startActivity(intent)
         }
 
-        // 3. Search Bar (Asumsi mengarah ke Search Input)
+        // 3. Search Bar (mengarah ke Search Input)
         binding.etSearch.setOnClickListener {
             val intent = Intent(requireContext(), SearchInputActivity::class.java)
             startActivity(intent)

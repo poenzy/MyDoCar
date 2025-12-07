@@ -1,14 +1,18 @@
-package com.uas.docar.ui.adapter
+package com.uas.docar.ui.adapter// Sesuaikan dengan package Anda
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.uas.docar.databinding.ItemFoodCardBinding // Asumsi layout item makanan Anda
 import com.uas.docar.data.model.Product
-import com.uas.docar.databinding.ItemFoodCardBinding // View Binding untuk item_food_card.xml
+import com.uas.docar.utils.Formatter // Utilitas untuk memformat Rupiah
+
+// Definisikan tipe fungsi untuk onClickListener
+typealias OnItemClickListener = (Product) -> Unit
 
 class ProductAdapter(
     private val productList: List<Product>,
-    private val onItemClick: (Product) -> Unit
+    private val onItemClick: OnItemClickListener // Fungsi yang akan dijalankan saat item diklik
 ) : RecyclerView.Adapter<ProductAdapter.ProductViewHolder>() {
 
     inner class ProductViewHolder(private val binding: ItemFoodCardBinding) :
@@ -16,19 +20,17 @@ class ProductAdapter(
 
         fun bind(product: Product) {
             binding.tvProductName.text = product.name
-            binding.tvPrice.text = product.price
-            binding.tvRating.text = product.rating.toString()
+            binding.tvProductPrice.text = Formatter.toRupiah(product.price)
+            // Lottie atau Glide/Picasso untuk binding.ivProductImage jika menggunakan ImageView
 
-            // Atur listener klik
+            // Listener untuk item
             binding.root.setOnClickListener {
-                onItemClick(product)
+                onItemClick(product) // Memicu fungsi yang diberikan oleh HomeFragment/SearchActivity
             }
-            // TODO: Atur Gambar Placeholder (Jika menggunakan ImageView)
         }
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ProductViewHolder {
-        // Inisialisasi binding untuk layout item
         val binding = ItemFoodCardBinding.inflate(
             LayoutInflater.from(parent.context),
             parent,

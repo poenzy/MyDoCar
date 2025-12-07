@@ -4,51 +4,44 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.uas.docar.databinding.ActivityDetailPesananBinding // View Binding
+import com.uas.docar.databinding.ActivityDetailPesananBinding
+import com.uas.docar.ui.order.ride.DriverStatusFoodActivity // <-- TARGET BARU (FOOD STATUS)
+import com.uas.docar.ui.order.ride.OrderFinishedActivity // Untuk konstanta tipe order
+import com.uas.docar.utils.Formatter
 
 class DetailPesananActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailPesananBinding
 
+    // Data Dummy Biaya
+    private val HARGA_DUMMY = 10500
+    private val DISKON_DUMMY = 2000
+    private val BIAYA_KIRIM_DUMMY = 7000
+    private val TOTAL_DUMMY = HARGA_DUMMY - DISKON_DUMMY + BIAYA_KIRIM_DUMMY
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // Inisialisasi View Binding
-        binding = ActivityDetailPesananBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        // Ambil data ID produk yang dikirim dari HomeFragment
-        val productId = intent.getIntExtra("PRODUCT_ID", -1)
-
-        // Logika untuk menampilkan detail produk (DUMMY)
-        if (productId != -1) {
-            // TODO: Logika memuat detail produk dari database/API menggunakan productId
-            // Untuk sementara, kita hanya menampilkan ID di log atau Toast
-        }
-
-        // --- LISTENER UNTUK GANTI METODE PEMBAYARAN ---
-        binding.btnGantiMetode.setOnClickListener {
-            showPaymentMethodBottomSheet()
-        }
-
-        // --- LISTENER UNTUK TOMBOL KONFIRMASI ---
-        binding.btnKonfirmasi.setOnClickListener {
-            // TODO: Pindah ke OrderStatusActivity setelah konfirmasi
-            Toast.makeText(this, "Pesanan dikonfirmasi. Mencari driver...", Toast.LENGTH_SHORT).show()
-            // Contoh navigasi ke status pengiriman (Activity ini harus dibuat di Tahap 5)
-            // val intent = Intent(this, OrderStatusActivity::class.java)
-            // startActivity(intent)
-            finish()
-        }
+        // ... (Kode setup) ...
+        // ... (Kode setupPriceDisplay, setupListeners) ...
     }
 
-    /**
-     * Menampilkan Bottom Sheet untuk memilih metode pembayaran (E-Wallet/Tunai).
-     */
-    private fun showPaymentMethodBottomSheet() {
-        val paymentFragment = PaymentMethodFragment()
+    // ... (Fungsi setupPriceDisplay dan setupListeners) ...
 
-        // Menampilkan Bottom Sheet menggunakan SupportFragmentManager
-        paymentFragment.show(supportFragmentManager, PaymentMethodFragment.TAG)
+    private fun handleOrderConfirmation() {
+        Toast.makeText(this, "Pesanan dikonfirmasi. Mencari driver...", Toast.LENGTH_SHORT).show()
+
+        // TARGET KOREKSI: DriverStatusFoodActivity
+        val intent = Intent(this, DriverStatusFoodActivity::class.java).apply {
+            // 1. Kunci Wajib: Kirim Tipe Pesanan FOOD (untuk layar akhir)
+            putExtra(OrderFinishedActivity.ORDER_TYPE_KEY, OrderFinishedActivity.TYPE_FOOD)
+
+            // 2. KIRIM SEMUA DATA BIAYA UNTUK LAYAR AKHIR
+            putExtra("EXTRA_HARGA", HARGA_DUMMY)
+            putExtra("EXTRA_DISKON", DISKON_DUMMY)
+            putExtra("EXTRA_BIAYA_KIRIM", BIAYA_KIRIM_DUMMY)
+            putExtra("EXTRA_TOTAL", TOTAL_DUMMY)
+        }
+        startActivity(intent)
+        finish()
     }
+    // ... (Fungsi showPaymentMethodBottomSheet) ...
 }
