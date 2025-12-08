@@ -1,72 +1,51 @@
-package com.uas.docar.ui.order.ride
+package com.uas.docar.ui.order.food
 
-import android.animation.ObjectAnimator
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.animation.LinearInterpolator
 import androidx.appcompat.app.AppCompatActivity
-import com.uas.docar.databinding.ActivityDriverStatusFoodBinding // Binding khusus Food
-import com.uas.docar.ui.order.ride.OrderFinishedActivity
+import com.uas.docar.databinding.ActivityDriverStatusFoodBinding // Asumsi nama binding
+import com.uas.docar.ui.order.ride.OrderFinishedActivity // Import OrderFinishedActivity
+import com.uas.docar.ui.order.ride.RatingDialogFragment // Import untuk rating
 
 class DriverStatusFoodActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDriverStatusFoodBinding
-
-    private val TRIP_SIMULATION_TIME: Long = 5000
-    private val handler = Handler(Looper.getMainLooper())
+    private val DELAY_TIME: Long = 5000 // Simulasi pencarian driver selama 5 detik
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // V KODE KRITIS INI HARUS ADA V
         binding = ActivityDriverStatusFoodBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // ^ VIEW BINDING INIT ^
 
-        supportActionBar?.hide()
+        // 1. Ambil data harga dari Intent
+        val totalHarga = intent.getIntExtra("EXTRA_TOTAL", 0)
 
-        val originalIntent = intent
-
-        startProgressAnimation()
-
-        handler.postDelayed({
-            // Meneruskan Intent Asal ke Activity berikutnya
-            navigateToTripFinished(originalIntent)
-        }, TRIP_SIMULATION_TIME)
+        // 2. Simulasi Status Driver
+        simulateDriverSearch(totalHarga)
     }
 
-    private fun startProgressAnimation() {
-        // Kontrol ProgressBar
-        val animator = ObjectAnimator.ofInt(
-            binding.driverProgress,
-            "progress",
-            0,
-            100
-        )
-        animator.duration = TRIP_SIMULATION_TIME
-        animator.interpolator = LinearInterpolator()
-        animator.start()
-    }
+    private fun simulateDriverSearch(totalHarga: Int) {
+        // Tampilkan pesan/progress bar simulasi mencari driver
+        // Asumsi ada TextView/ProgressBar di layout untuk ini (disesuaikan dengan layout Anda)
+        // binding.tvStatus.text = "Mencari Driver Terbaik..."
 
-    private fun navigateToTripFinished(originalIntent: Intent) {
-        val finishedIntent = Intent(this, OrderFinishedActivity::class.java)
+        // Setelah DELAY_TIME, simulasikan driver ditemukan dan pindah ke layar Selesai
+        Handler(Looper.getMainLooper()).postDelayed({
+            // Pindah ke OrderFinishedActivity
+            val intent = Intent(this, OrderFinishedActivity::class.java).apply {
+                // Pastikan tipe order dan total harga dibawa
+                putExtra(OrderFinishedActivity.ORDER_TYPE_KEY, OrderFinishedActivity.TYPE_FOOD)
+                putExtra("EXTRA_TOTAL", totalHarga)
+                // Anda juga bisa membawa data harga lainnya jika diperlukan untuk OrderFinishedActivity
+            }
+            startActivity(intent)
+            finish()
 
-        // Copy semua extra asal (termasuk data biaya)
-        if (originalIntent.extras != null) {
-            finishedIntent.putExtras(originalIntent.extras!!)
-        }
-
-        // PASTIKAN TYPE ADALAH FOOD
-        finishedIntent.putExtra(
-            OrderFinishedActivity.ORDER_TYPE_KEY,
-            OrderFinishedActivity.TYPE_FOOD // <-- Kirim tipe FOOD
-        )
-
-        startActivity(finishedIntent)
-        finish()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        handler.removeCallbacksAndMessages(null)
+        }, DELAY_TIME)
     }
 }

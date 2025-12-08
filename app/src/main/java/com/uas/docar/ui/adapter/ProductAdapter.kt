@@ -3,6 +3,7 @@ package com.uas.docar.ui.adapter// Sesuaikan dengan package Anda
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.uas.docar.R // *** IMPOR KRITIS UNTUK MENGAKSES SUMBER DAYA (DRAWABLE) ***
 import com.uas.docar.databinding.ItemFoodCardBinding // Asumsi layout item makanan Anda
 import com.uas.docar.data.model.Product
 import com.uas.docar.utils.Formatter // Utilitas untuk memformat Rupiah
@@ -21,7 +22,11 @@ class ProductAdapter(
         fun bind(product: Product) {
             binding.tvProductName.text = product.name
             binding.tvProductPrice.text = Formatter.toRupiah(product.price)
-            // Lottie atau Glide/Picasso untuk binding.ivProductImage jika menggunakan ImageView
+
+            // V IMPLEMENTASI GAMBAR PLACEHOLDER V
+            // Karena menggunakan data dummy, kita tampilkan drawable lokal.
+            // ic_delivery_box adalah contoh placeholder yang tersedia di proyek Anda.
+            binding.ivProductImage.setImageResource(R.drawable.ic_delivery_box)
 
             // Listener untuk item
             binding.root.setOnClickListener {

@@ -63,7 +63,7 @@
                         android:textColor="@color/neutral_text_dark"
                         android:textSize="16sp" />
                     <Button
-                        android:layout_width="wrap_content"
+                        android:id="@+id/btn_ganti_lokasi"  android:layout_width="wrap_content"
                         android:layout_height="30dp"
                         android:text="Ganti Lokasi"
                         android:textSize="12sp"
